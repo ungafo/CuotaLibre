@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CuotaLibre · Depreciación y venta de activos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="24" height="24" rx="8" fill="url(#logoGrad)" />
+            <path d="M8 18.5L12.5 14L15.5 17L20.5 10.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="20.5" cy="10.5" r="2.2" fill="#a7f3d0" />
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284c7" />
+                <stop offset="1" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-meta">
+            <span class="brand-tag">CuotaLibre</span>
+            <span class="deco-dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+          </div>
+          <h1>Depreciación y venta de activos</h1>
+          <p class="subtitle">Descubre cuánto vale un bien con el paso del tiempo y qué pasa si decides venderlo antes.</p>
+        </div>
+      </div>
+      <button type="button" id="btnReset" class="btn btn-light">
+        <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.7M4.5 4v2.6h2.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Restablecer
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <!-- Panel izquierdo: Variables -->
+      <aside class="card controls" aria-label="Variables de simulación">
+        <div class="controls-banner">
+          <span class="controls-chip">Panel de variables</span>
+          <p>Ajusta los valores y observa el cambio al instante.</p>
+        </div>
+
+        <div class="group">
+          <div class="group-header">
+            <span class="group-title blue">
+              <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="14" height="12" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M7 8.5h6M7 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              1. Datos del bien
+            </span>
+          </div>
+
+          <div class="field">
+            <label for="assetName">¿Qué bien estás evaluando?</label>
+            <input type="text" id="assetName" value="Vehículo de reparto" />
+          </div>
+
+          <div class="field">
+            <label for="initialCost">¿Cuánto costó al comprarlo? ($)</label>
+            <input type="number" id="initialCost" min="0" step="100" value="25000" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="usefulLifeRange">Vida útil</label>
+              <span id="usefulLifeValue" class="pill pill-blue">5 años</span>
+            </div>
+            <input type="range" id="usefulLifeRange" min="1" max="20" value="5" />
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="residualPctRange">Valor residual</label>
+              <span id="residualPctValue" class="pill pill-mint">15% ($3,750.00)</span>
+            </div>
+            <input type="range" id="residualPctRange" min="0" max="60" value="15" />
+          </div>
+
+          <div class="field">
+            <label for="methodSelect">Forma de calcular el desgaste</label>
+            <select id="methodSelect">
+              <option value="straight-line">Línea recta (igual cada año)</option>
+              <option value="sum-of-years">Suma de dígitos (más al inicio)</option>
+              <option value="declining-balance">Saldo decreciente (acelerado)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-header">
+            <span class="group-title mint">
+              <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 13.5l4-4 3 3 5-5.5M12.5 7H16v3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              2. Simular venta
+            </span>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="saleYearRange">Año en que se vende</label>
+              <span id="saleYearValue" class="pill pill-blue">Año 3</span>
+            </div>
+            <input type="range" id="saleYearRange" min="1" max="5" value="3" />
+          </div>
+
+          <div class="field">
+            <label for="salePriceInput">¿En cuánto lo venderías? ($)</label>
+            <input type="number" id="salePriceInput" min="0" step="100" value="14000" />
+          </div>
+
+          <div class="actions">
+            <button type="button" id="btnBookValue" class="btn btn-mint">Igualar al valor en libros</button>
+            <button type="button" id="btnSaveComparison" class="btn btn-primary">Guardar en registro</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Separador visual notable entre variables y resultados -->
+      <div class="split-divider" aria-hidden="true">
+        <span class="split-line"></span>
+        <span class="split-badge">Resultados y registro</span>
+        <span class="split-line"></span>
+      </div>
+
+      <!-- Columna derecha: Resultado, registro y cronograma -->
+      <section class="stack" aria-label="Resultados y registro">
+        <div id="saleBanner" class="card banner neutral">
+          <div class="banner-main">
+            <div>
+              <div class="status-row">
+                <span id="saleBadge" class="badge-status">RESULTADO</span>
+              </div>
+              <h2 id="saleTitle">Calculando...</h2>
+              <p id="saleSummary" class="banner-text"></p>
+            </div>
+            <div class="banner-box">
+              <span>Diferencia</span>
+              <strong id="saleDelta" class="banner-number">$0.00</strong>
+            </div>
+          </div>
+
+          <div class="key-line">
+            <span>Valor en libros en el año elegido: <strong id="mBookValue">$0.00</strong></span>
+            <span>Depreciación acumulada: <strong id="mAccum">$0.00</strong></span>
+          </div>
+        </div>
+
+        <div class="card accent-mint">
+          <div class="card-head">
+            <div class="title-with-ico">
+              <span class="ico-badge badge-mint-box" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 20 20" fill="none">
+                  <path d="M5 5h10v10H5zM8 8.5h4M8 11.5h2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </span>
+              <div>
+                <h2>Registro de comparaciones</h2>
+                <p class="card-sub">Guarda distintos escenarios para comparar precios, años o métodos.</p>
+              </div>
+            </div>
+            <button type="button" id="btnClearHistory" class="btn btn-light btn-sm">Borrar todo</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Escenario</th>
+                  <th>Año</th>
+                  <th>Precio venta</th>
+                  <th>Valor en libros</th>
+                  <th>Resultado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card accent-blue">
+          <div class="card-head">
+            <div class="title-with-ico">
+              <span class="ico-badge badge-blue-box" aria-hidden="true">
+                <svg class="ico" viewBox="0 0 20 20" fill="none">
+                  <path d="M4 15V9M9 15V5M14 15v-3M18 15H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+              </span>
+              <div>
+                <h2>Evolución año por año</h2>
+                <p class="card-sub">La fila resaltada muestra el año de venta que seleccionaste.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Año</th>
+                  <th>Valor inicial</th>
+                  <th>Desgaste del año</th>
+                  <th>Desgaste acumulado</th>
+                  <th>Valor en libros</th>
+                </tr>
+              </thead>
+              <tbody id="scheduleBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Apartado explicativo en lenguaje simple -->
+    <section class="card guide-section" aria-labelledby="guideHeading">
+      <div class="guide-header">
+        <div class="title-with-ico">
+          <span class="ico-badge badge-teal-box" aria-hidden="true">
+            <svg class="ico" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="M10 9v4.5M10 6.8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <div>
+            <span class="pill pill-mint">Guía sencilla</span>
+            <h2 id="guideHeading">¿Cómo funciona CuotaLibre y qué cálculos hace?</h2>
+          </div>
+        </div>
+        <p class="card-sub">Explicación clara pensada para entenderlo sin necesidad de saber contabilidad.</p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-item item-sky">
+          <h3>1. ¿Qué es la depreciación?</h3>
+          <p>
+            Cuando compras un carro, una computadora o una máquina, con el uso y el paso del tiempo pierde valor.
+            A esa pérdida gradual de valor por uso o envejecimiento se le llama <strong>depreciación</strong>.
+          </p>
+        </article>
+
+        <article class="guide-item item-mint">
+          <h3>2. ¿Qué significan vida útil y valor residual?</h3>
+          <p>
+            La <strong>vida útil</strong> es la cantidad de años que esperas usar el bien. El <strong>valor residual</strong>
+            es lo que calculas que aún podría valer al final de esos años (por ejemplo, un 15% del costo inicial).
+            CuotaLibre resta ese valor residual al costo inicial para saber cuánto valor es el que realmente se va a desgastar.
+          </p>
+        </article>
+
+        <article class="guide-item item-teal">
+          <h3>3. ¿Cómo calcula cada método?</h3>
+          <p>
+            <strong>Línea recta</strong> reparte el desgaste en partes iguales cada año.
+            <strong>Suma de dígitos</strong> carga un desgaste mayor en los primeros años y menor al final.
+            <strong>Saldo decreciente</strong> aplica un porcentaje más fuerte sobre lo que va quedando del bien,
+            dando desgastes más altos al principio y cuidando de no bajar del valor residual.
+          </p>
+        </article>
+
+        <article class="guide-item item-blue">
+          <h3>4. ¿Cómo sabe si hay ganancia o pérdida al vender?</h3>
+          <p>
+            En cada año, el <strong>valor en libros</strong> es lo que vale el bien según el cálculo
+            <em>(costo inicial menos la depreciación acumulada)</em>. Si lo vendes por <strong>más</strong> que ese valor en libros,
+            hay <strong>ganancia</strong>; si lo vendes por <strong>menos</strong>, hay <strong>pérdida</strong>;
+            y si lo vendes exactamente por lo mismo, no ganas ni pierdes en libros.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
